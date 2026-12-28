@@ -1,0 +1,2 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('fx1').then(c=>c.addAll(['./','app.js','app.webmanifest','mark.svg','icon.png','big.png'])).then(()=>self.skipWaiting())));
+self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin===location.origin&&!e.request.url.includes('rates.json'))e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open('fx1').then(c=>c.put(e.request,copy)).catch(()=>{})}return r}).catch(()=>caches.match(e.request)))})
